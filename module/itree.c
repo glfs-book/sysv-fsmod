@@ -16,7 +16,11 @@ enum {DIRECT = 10, DEPTH = 4};	/* Have triple indirect */
 
 static inline void dirty_indirect(struct buffer_head *bh, struct inode *inode)
 {
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0)
 	mark_buffer_dirty(bh);
+#else
+	mark_buffer_dirty_inode(bh, inode);
+#endif
 	if (IS_SYNC(inode))
 		sync_dirty_buffer(bh);
 }

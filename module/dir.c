@@ -25,7 +25,11 @@ const struct file_operations sysv_dir_operations = {
 	.llseek		= generic_file_llseek,
 	.read		= generic_read_dir,
 	.iterate_shared	= sysv_readdir,
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0)
 	.fsync		= simple_fsync,
+#else
+	.fsync		= generic_file_fsync,
+#endif
 };
 
 static void dir_commit_chunk(struct folio *folio, loff_t pos, unsigned len)

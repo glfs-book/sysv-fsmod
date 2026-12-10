@@ -295,7 +295,11 @@ static void sysv_evict_inode(struct inode *inode)
 		inode->i_size = 0;
 		sysv_truncate(inode);
 	}
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0)
 	mmb_invalidate(&SYSV_I(inode)->i_metadata_bhs);
+#else
+	invalidate_inode_buffers(inode);
+#endif
 	clear_inode(inode);
 	if (!inode->i_nlink)
 		sysv_free_inode(inode);

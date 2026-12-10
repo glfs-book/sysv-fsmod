@@ -25,7 +25,11 @@ const struct file_operations sysv_file_operations = {
 	.read_iter	= generic_file_read_iter,
 	.write_iter	= generic_file_write_iter,
 	.mmap		= generic_file_mmap,
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0)
 	.fsync		= simple_fsync,
+#else
+	.fsync		= generic_file_fsync,
+#endif
 	.splice_read	= filemap_splice_read,
 };
 

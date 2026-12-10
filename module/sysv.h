@@ -71,7 +71,9 @@ struct sysv_inode_info {
 	__fs32		i_data[13];
 	u32		i_dir_start_lookup;
 	struct inode	vfs_inode;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0)
 	struct mapping_metadata_bhs i_metadata_bhs;
+#endif
 };
 
 static inline struct sysv_inode_info *SYSV_I(struct inode *inode)
