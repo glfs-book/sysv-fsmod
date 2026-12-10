@@ -1,8 +1,9 @@
 *.o
-sysv/*.cmd
-sysv/modules.order
-sysv/sysv.mod
-sysv/sysv.mod.c
+*.cmd
+.module-common.o
+modules.order
+sysv.mod
+sysv.mod.c
 
 # binaries
 s4date
@@ -16,6 +17,6 @@ s4merge
 s4mkfs
 s4test
 s4vol
-libs4.a
-sysv/built-in.a
-sysv/sysv.ko
+libs4*
+built-in.a
+sysv.ko
