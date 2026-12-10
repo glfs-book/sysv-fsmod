@@ -3,6 +3,7 @@
 #define _SYSV_H
 
 #include <linux/buffer_head.h>
+#include <linux/version.h>
 
 typedef __u16 __bitwise __fs16;
 typedef __u32 __bitwise __fs32;

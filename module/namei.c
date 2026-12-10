@@ -85,8 +85,13 @@ static int sysv_mknod(struct mnt_idmap *idmap, struct inode * dir,
 	return err;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
 static int sysv_create(struct mnt_idmap *idmap, struct inode * dir, 
 	struct dentry * dentry, umode_t mode)
+#else
+static int sysv_create(struct mnt_idmap *idmap, struct inode * dir,
+	struct dentry * dentry, umode_t mode, bool excl)
+#endif
 {
 	return sysv_mknod(idmap, dir, dentry, mode, 0);
 }

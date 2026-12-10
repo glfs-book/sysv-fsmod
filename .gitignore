@@ -1,4 +1,4 @@
-*.o
+*.o*
 *.cmd
 .module-common.o
 modules.order
