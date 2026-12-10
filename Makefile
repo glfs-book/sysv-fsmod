@@ -7,10 +7,10 @@ include vars.mk
 all default: modules bin lib
 
 modules:
-	make -C /lib/modules/$(KERNEL_UNAME)/build M=$(CURDIR)/module
+	make -C $(KSRC) M=$(CURDIR)/module
 
 modules_install: modules
-	make -C /lib/modules/$(KERNEL_UNAME)/build M=$(CURDIR)/module modules_install
+	make -C $(KSRC) M=$(CURDIR)/module modules_install
 
 install:
 	make -C tools install
