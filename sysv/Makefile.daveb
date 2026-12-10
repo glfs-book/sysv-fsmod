@@ -1,3 +1,4 @@
+KERNEL_UNAME ?= $(shell uname -r)
 
 all default: modules install
 
@@ -5,10 +6,10 @@ external:
 	make -C $(KSRC) M=$(CURDIR)
 
 running:
-	make -C /lib/modules/`uname -r`/build M=$(CURDIR)
+	make -C /lib/modules/$(KERNEL_UNAME)/build M=$(CURDIR)
 
 run_install:
-	make -C /lib/modules/`uname -r`/build M=$(CURDIR) modules_install
+	make -C /lib/modules/$(KERNEL_UNAME)/build M=$(CURDIR) modules_install
 
 # if in ksrc/fs/sysv
 modules:
@@ -20,10 +21,7 @@ unload:
 	modprobe -r sysv
 
 copy:
-	cp sysv.ko /lib/modules/$(shell uname -r)/kernel/fs/sysv
+	cp sysv.ko /lib/modules/$(KERNEL_UNAME)/kernel/fs/sysv
 
 load:
 	modprobe sysv
-
-
-	
