@@ -196,7 +196,11 @@ struct inode *sysv_iget(struct super_block *sb, unsigned int ino)
 	inode = iget_locked(sb, ino);
 	if (!inode)
 		return ERR_PTR(-ENOMEM);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
 	if (!(inode_state_read(inode) & I_NEW))
+#else
+	if (!(inode->i_state & I_NEW))
+#endif
 		return inode;
 
 	raw_inode = sysv_raw_inode(sb, ino, &bh);
