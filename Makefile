@@ -1,18 +1,30 @@
 #
-# Makefile for s4 programs.
-#
 # MUST be written in ancient Make syntax for use on the 3b1.
 #
 
-all:	compile lib exe
+PREFIX ?= /usr/local
+BINDIR ?= $(PREFIX)/bin
+LIBDIR ?= $(PREFIX)/lib
+INCLUDEDIR ?= $(PREFIX)/include
+KERNEL_UNAME ?= $(shell uname -r)
+KSRC ?= /lib/modules/$(KERNEL_UNAME)/build
 
-install:
-	cp $(EXE) $(INSTALLDIR)	
+all default: modules modules_install compile lib exe
 
-INSTALLDIR = ~/bin
+modules:
+	make -C /lib/modules/$(KERNEL_UNAME)/build M=$(CURDIR)/module
 
+modules_install: modules
+	make -C /lib/modules/$(KERNEL_UNAME)/build M=$(CURDIR)/module modules_install
 
-INC	= -I.
+install: $(LIB) $(EXE)
+	install -vDm755 $(S4LIB) -t $(DESTDIR)$(LIBDIR)/$(S4LIB).0.0.0
+	ln -sf $(S4LIB).0.0.0 $(DESTDIR)$(LIBDIR)/$(S4LIB).0.0
+	ln -sf $(S4LIB).0.0 $(DESTDIR)$(LIBDIR)/$(S4LIB).0
+	ln -sf $(S4LIB).0 $(DESTDIR)$(LIBDIR)/$(S4LIB)
+	install -vDm755 $(EXE) -t $(DESTDIR)$(BINDIR)
+
+INC	= -Itools
 
 DEBUG   = -g -Wall -fPIC 
 OPTIM   = -O
@@ -48,7 +60,7 @@ OBJ	= $(LIBOBJ) $(EXEOBJ)
 LIB	= $(S4LIB)
 
 # special compile with FsTYPE definition
-s4fsck.o : s4fsck.c
+s4fsck.o: tools/s4fsck.c
 	    $(CC) $(CFLAGS) -c -DFsTYPE=2 $<
 
 $(S4LIB):   $(LIBOBJ)
