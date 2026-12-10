@@ -65,6 +65,18 @@ static void sysv_umount(struct super_block *sb)
 	return;
 }
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 0, 0)
+static int sysv_remount(struct super_block *sb, int *flags, char *data)
+{
+	struct sysv_sb_info *sbi = SYSV_SB(sb);
+
+	sync_filesystem(sb);
+	if (sbi->s_forced_ro)
+		*flags |= SB_RDONLY;
+	return 0;
+}
+#endif
+
 static void sysv_put_super(struct super_block *sb)
 {
 	struct sysv_sb_info *sbi = SYSV_SB(sb);
@@ -342,6 +354,9 @@ const struct super_operations sysv_sops = {
 	.evict_inode	= sysv_evict_inode,
 	.put_super	= sysv_put_super,
 	.sync_fs	= sysv_sync_fs,
+#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 0, 0)
+	.remount_fs	= sysv_remount,
+#endif
 	.umount_begin   = sysv_umount,
 	.statfs		= sysv_statfs,
 };
