@@ -1,6 +1,6 @@
 # SysV-FSMod
 This is a third-party Linux kernel module for the SysV filesystem, supporting
-3b1, CITX, pc7300, and Safari 4 (S4). The repository this one is
+3b1, CTIX, pc7300, and Safari 4 (S4). The repository this one is
 [based off of](https://github.com/dgesswein/s4-3b1-pc7300) and its forks have
 been abandoned. The kernel source has changed and so has the general ecosystem.
 Usually for every minor kernel release (7.2 -> 7.3), it means another fix is
@@ -14,7 +14,7 @@ mount -t sysv -o loop <fs-image-file> <mountpoint>
 ```
 
 ## Components beyond just the kernel module
-This project provides tools for the AT&T UNIX-PC 3B1, CITX, PC-7300, and
+This project provides tools for the AT&T UNIX-PC 3B1, CTIX, PC-7300, and
 "Safari 4" in regards to disks, disk images, and filesystems.
 
 This also provides the `libs4` library, providing access to volume image files
