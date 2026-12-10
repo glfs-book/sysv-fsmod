@@ -2,13 +2,13 @@
 all default: modules install
 
 external:
-	make -C $(KSRC) M=$(PWD)
+	make -C $(KSRC) M=$(CURDIR)
 
 running:
-	make -C /lib/modules/`uname -r`/build M=$(PWD)
+	make -C /lib/modules/`uname -r`/build M=$(CURDIR)
 
 run_install:
-	make -C /lib/modules/`uname -r`/build M=$(PWD) modules_install
+	make -C /lib/modules/`uname -r`/build M=$(CURDIR) modules_install
 
 # if in ksrc/fs/sysv
 modules:
