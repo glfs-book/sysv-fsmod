@@ -33,8 +33,13 @@ const struct file_operations sysv_file_operations = {
 	.splice_read	= filemap_splice_read,
 };
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+static int sysv_setattr(const struct mnt_idmap *idmap,
+                        struct dentry *dentry, struct iattr *attr)
+#else
 static int sysv_setattr(struct mnt_idmap *idmap,
-struct dentry *dentry, struct iattr *attr)
+                        struct dentry *dentry, struct iattr *attr)
+#endif
 {
 	struct inode *inode = d_inode(dentry);
 	int error;

@@ -149,7 +149,11 @@ extern struct inode *sysv_iget(struct super_block *, unsigned int);
 extern int sysv_write_inode(struct inode *, struct writeback_control *wbc);
 extern int sysv_sync_inode(struct inode *);
 extern void sysv_set_inode(struct inode *, dev_t);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+extern int sysv_getattr(const struct mnt_idmap *, const struct path *, struct kstat *, u32, unsigned int);
+#else
 extern int sysv_getattr(struct mnt_idmap *, const struct path *, struct kstat *, u32, unsigned int);
+#endif
 extern int sysv_init_icache(void);
 extern void sysv_destroy_icache(void);
 

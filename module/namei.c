@@ -65,8 +65,13 @@ static struct dentry *sysv_lookup(struct inode * dir, struct dentry * dentry, un
 	return NULL;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+static int sysv_mknod(const struct mnt_idmap *idmap, struct inode * dir,
+                      struct dentry * dentry, umode_t mode, dev_t rdev)
+#else
 static int sysv_mknod(struct mnt_idmap *idmap, struct inode * dir, 
 		      struct dentry * dentry, umode_t mode, dev_t rdev)
+#endif
 {
 	struct inode * inode;
 	int err;
@@ -85,9 +90,12 @@ static int sysv_mknod(struct mnt_idmap *idmap, struct inode * dir,
 	return err;
 }
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0) && LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
 static int sysv_create(struct mnt_idmap *idmap, struct inode * dir, 
 	struct dentry * dentry, umode_t mode)
+#elif LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+static int sysv_create(const struct mnt_idmap *idmap, struct inode * dir,  
+        struct dentry * dentry, umode_t mode)
 #else
 static int sysv_create(struct mnt_idmap *idmap, struct inode * dir,
 	struct dentry * dentry, umode_t mode, bool excl)
@@ -96,8 +104,13 @@ static int sysv_create(struct mnt_idmap *idmap, struct inode * dir,
 	return sysv_mknod(idmap, dir, dentry, mode, 0);
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+static int sysv_symlink(const struct mnt_idmap *idmap, struct inode * dir,  
+                        struct dentry * dentry, const char * symname)
+#else
 static int sysv_symlink(struct mnt_idmap *idmap, struct inode * dir, 
 		        struct dentry * dentry, const char * symname)
+#endif
 {
 	int err = -ENAMETOOLONG;
 	int l = strlen(symname)+1;
@@ -139,8 +152,13 @@ static int sysv_link(struct dentry * old_dentry, struct inode * dir,
 	return add_nondir(dentry, inode);
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+static struct dentry *sysv_mkdir(const struct mnt_idmap *idmap, struct inode * dir,
+                      struct dentry *dentry, umode_t mode)
+#else
 static struct dentry *sysv_mkdir(struct mnt_idmap *idmap, struct inode * dir,
 		      struct dentry *dentry, umode_t mode)
+#endif
 {
 	struct inode * inode;
 	int err;
@@ -217,9 +235,15 @@ static int sysv_rmdir(struct inode * dir, struct dentry * dentry)
  * Anybody can rename anything with this: the permission checks are left to the
  * higher-level routines.
  */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+static int sysv_rename(const struct mnt_idmap *idmap, struct inode * old_dir,
+                       struct dentry * old_dentry, struct inode * new_dir,
+                       struct dentry * new_dentry, unsigned int flags)
+#else
 static int sysv_rename(struct mnt_idmap *idmap, struct inode * old_dir,
 		       struct dentry * old_dentry, struct inode * new_dir,
 		       struct dentry * new_dentry, unsigned int flags)
+#endif
 {
 	struct inode * old_inode = d_inode(old_dentry);
 	struct inode * new_inode = d_inode(new_dentry);

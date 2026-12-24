@@ -446,8 +446,13 @@ static unsigned sysv_nblocks(struct super_block *s, loff_t size)
 	return blocks;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+int sysv_getattr(const struct mnt_idmap *idmap, const struct path *path,
+                 struct kstat *stat, u32 request_mask, unsigned int flags)
+#else
 int sysv_getattr(struct mnt_idmap *idmap, const struct path *path, struct kstat *stat,
 		 u32 request_mask, unsigned int flags)
+#endif
 {
 	struct super_block *s = path->dentry->d_sb;
 	generic_fillattr(&nop_mnt_idmap, request_mask, d_inode(path->dentry), stat);
