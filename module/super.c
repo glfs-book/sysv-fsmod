@@ -671,4 +671,5 @@ static void __exit exit_sysv_fs(void)
 
 module_init(init_sysv_fs)
 module_exit(exit_sysv_fs)
+MODULE_DESCRIPTION("System V/Xenix/V7/Coherent file system support");
 MODULE_LICENSE("GPL");
