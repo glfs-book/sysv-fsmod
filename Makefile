@@ -4,7 +4,8 @@
 
 include vars.mk
 
-all default: modules bin lib
+all default: modules bin
+install-all: modules_install install
 
 modules:
 	make -C $(KSRC) M=$(CURDIR)/module
@@ -24,4 +25,4 @@ bin:
 clean:
 	make -C tools clean
 	rm -f module/*.o module/.??* module/modules.order module/sysv.mod \
-        module/sysv.mod.c module/built-in.a module/sysv.ko
+        module/sysv.mod.c module/built-in.a module/sysv.ko module/*.symvers

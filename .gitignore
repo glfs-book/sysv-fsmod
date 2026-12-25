@@ -1,5 +1,6 @@
 *.o*
 *.cmd
+*.symvers
 .module-common.o
 modules.order
 sysv.mod
